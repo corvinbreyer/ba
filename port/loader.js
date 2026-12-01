@@ -371,7 +371,7 @@
           }
 
           .summary-box {
-              background: white;
+              background: var(--gray-50);
               border: 1px solid var(--gray-300);
               border-radius: 8px;
               padding: 12px 16px;
@@ -405,7 +405,7 @@
           }
 
           .box {
-              background: white;
+              background: var(--gray-50);
               border: 2px solid var(--gray-400);
               margin-bottom: 10px;
               box-shadow: 0 0 5px #0001;
@@ -726,6 +726,10 @@
           body.dark,
           body.dark img {
             filter: invert() hue-rotate(180deg);
+          }
+
+          body.dark {
+            background-image: radial-gradient(circle, var(--gray-800) 1px, var(--gray-950) 1px);
           }
 
           @media (prefers-reduced-motion: reduce) {
