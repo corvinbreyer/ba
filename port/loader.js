@@ -868,9 +868,9 @@
               data: [${summary.crash > 0 ? `${summary.crash},` : ''} ${summary.fail}, ${summary.check}, ${summary.pass}],
               backgroundColor: [
                 ${summary.crash > 0 ? `cssVar('--crash-600'),` : ''}
-                cssVar('--fail-600') // fail
+                cssVar('--fail-600'), // fail
                 cssVar('--check-600'), // check
-                cssVar('--pass-600'), // pass
+                cssVar('--pass-600') // pass
               ],
               borderColor: [
                 ${summary.crash > 0 ? `'#ffffff00',` : ''}
