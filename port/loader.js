@@ -723,6 +723,11 @@
             height: 100%;
           }
 
+          body.dark,
+          body.dark img {
+            filter: invert() hue-rotate(180deg);
+          }
+
           @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -746,6 +751,7 @@
                 <div class="metaUrl"><strong>Seite/URL:</strong> <a href="${__bar_escapeHtml(location.href)}" target="_blank">${__bar_escapeHtml(location.href)} <i class="ti ti-arrow-up-right"></i></a></div>
                 <div class="metaDate"><strong>Erstellt:</strong> ${__bar_escapeHtml(new Date().toLocaleString())}</div>
                 <div class="metaCount"><strong>Geprüfte Tests:</strong> ${results.length}</div>
+                <label><input type="checkbox" id="themeToggle"> Dark Theme</label>
               </div>
               
               <div id="chart" class="chart"></div>
@@ -921,6 +927,17 @@
           }
 
           renderChart(document.getElementById("chart"), barData);
+        </script>
+
+        <script>
+          const savedTheme = localStorage.getItem("bookmarklet-theme") || "light";
+          document.body.classList.toggle("dark", savedTheme === "dark");
+          document.querySelector("#themeToggle").checked = savedTheme === "dark";
+          document.querySelector("#themeToggle").addEventListener("change", (e) => {
+            const isDark = e.target.checked;
+            document.body.classList.toggle("dark", isDark);
+            localStorage.setItem("bookmarklet-theme", isDark ? "dark" : "light");
+          });
         </script>
       </body>
       </html>
