@@ -710,6 +710,19 @@
             word-break: break-all;
           }
 
+          .chart {
+            display: flex;
+            width: 100%;
+            height: 20px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: #ccc;
+          }
+
+          .segment {
+            height: 100%;
+          }
+
           @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -763,6 +776,7 @@
             </div>
             <div>
               <canvas id="summary-chart" width="500" height="300" style="max-width: 100%;"></canvas>
+              <div id="chart" class="chart"></div>
             </div>
           </div>
 
@@ -885,6 +899,28 @@
           };
 
           new Chart(ctx, config);
+        </script>
+        <script>
+          const barData = data.datasets[0].data.map((value, i) => ({
+            value,
+            color: data.datasets[0].backgroundColor[i]
+          }));
+
+          function renderChart(element, barData) {
+            const total = barData.reduce((sum, item) => sum + item.value, 0);
+
+            element.replaceChildren();
+
+            barData.forEach(item => {
+              const segment = document.createElement("div");
+              segment.className = "segment";
+              segment.style.width = `${(item.value / total) * 100}%`;
+              segment.style.backgroundColor = item.color;
+              element.appendChild(segment);
+            });
+          }
+
+          renderChart(document.getElementById("chart"), barData);
         </script>
       </body>
       </html>
