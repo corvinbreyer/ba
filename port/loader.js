@@ -1,7 +1,6 @@
 (function () {
   const MAIN_JS_URL = "https://corvinbreyer.github.io/ba/port/main.js?t="+Date.now();
   
-  const _VERSION = '1.0.5';
   const RESULTS_SORT_AtoZ = true;
   const RESULTS_SORT_FAILtoPASS = true;
   const STATUS_IS_OPENED = {
@@ -33,8 +32,6 @@
     /* 1036 */ "checkThScope",
     /* 2146 */ "checkHorizontalScroll320",
     /* 2143 */ "pruefeTextKontrast"
-    /* 2144 "pruefeTextVergroesserung200",*/
-    /* 2148 "pruefeTextabstaendeAnpassbar"*/
   ];
 
   if (RESULTS_SORT_AtoZ) selectedTests = selectedTests.sort();
@@ -679,7 +676,7 @@
       <body>
         <div class="content">
           <small>Dies ist ein Hilfwerkzeug in einer frühen Fassung, garantiert keine Korrektheit der Ergebnisse und ersetzt keine vollständige Prüfung auf Barrierefreiheit.</small>
-          <h1><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-accessible">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />	<path d="M10 16.5l2 -3l2 3m-2 -3v-2l3 -1m-6 0l3 1" />	<path d="M11.5 7.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0" fill="currentColor" /></svg> Barrierefreiheit Analyse Report</h1>
+          <h1><i class="ti ti-accessible"></i> Barrierefreiheit Analyse Report</h1>
 
           <div class="headFlex">
             <div>
@@ -748,22 +745,21 @@
             </div>
           </details>
         `).join("")}
-        <p style="color: var(--gray-700); margin-top: 30px; font-size: 0.75rem"><strong>Corvin Breyer / 2026</strong><br>c.breyer@posteo.de<br>Version ${_VERSION}</p>
         </div>
 
         <script>
-        const TEST_CLASS = "wcag-text-spacing-test";
-        const STYLE_ID = "wcag-text-spacing-test-style";
-        document.body.style.fontSize = 'unset'; //2144
-        document.body.classList.remove(TEST_CLASS); //2148
-        const style2148 = document.getElementById(STYLE_ID); //2148
-        if (style2148) style2148.remove(); //2148
+          const TEST_CLASS = "wcag-text-spacing-test";
+          const STYLE_ID = "wcag-text-spacing-test-style";
+          document.body.style.fontSize = 'unset'; //2144
+          document.body.classList.remove(TEST_CLASS); //2148
+          const style2148 = document.getElementById(STYLE_ID); //2148
+          if (style2148) style2148.remove(); //2148
 
-        function cssVar(s) {
-            return getComputedStyle(document.documentElement).getPropertyValue(s);
-        }
+          function cssVar(s) {
+              return getComputedStyle(document.documentElement).getPropertyValue(s);
+          }
 
-        function openPopup(button, docTitle) {
+          function openPopup(button, docTitle) {
             const details = button.closest('details.box');
             const clone = details.cloneNode(true);
             clone.querySelectorAll('.removeInPopup').forEach(el => el.remove()); /*remove cloned popup button*/
