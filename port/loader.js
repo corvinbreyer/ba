@@ -702,8 +702,8 @@
           }
 
           .headFlex > * {
-            width: 45%;
-            min-width: 300px;
+            width: calc(50% - 10px);
+            min-width: 500px;
           }
 
           .meta {
