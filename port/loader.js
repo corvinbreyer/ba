@@ -661,6 +661,65 @@
           button {
             cursor: pointer;
           }
+
+          button:focus-visible,
+          a:focus-visible,
+          summary:focus-visible {
+            outline: 3px solid var(--info-700);
+            outline-offset: 3px;
+            border-radius: 4px;
+          }
+
+          .box-content {
+            padding: 20px;
+          }
+
+          @media (max-width: 700px) {
+            body {
+              padding: 20px 12px;
+            }
+
+            .headFlex {
+              flex-direction: column;
+              gap: 20px;
+              margin: 20px 0;
+            }
+
+            .box-header {
+              align-items: flex-start;
+            }
+
+            .box-header h2 {
+              font-size: 1rem;
+            }
+
+            .box-pass,
+            .box-check,
+            .box-fail,
+            .box-crash {
+              border-left-width: ^10px;
+            }
+          }
+
+          .headFlex > * {
+            width: 45%;
+            max-width: 300px;
+          }
+
+          .meta {
+            word-break: break-all;
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+              transition-duration: 0.01ms !important;
+              animation-duration: 0.01ms !important;
+              animation-iteration-count: 1 !important;
+              scroll-behavior: auto !important;
+            }
+          }
         </style>
       </head>
       <body>
