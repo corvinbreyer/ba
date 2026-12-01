@@ -1,5 +1,5 @@
 (function () {
-  const MAIN_JS_URL = "https://corvinbreyer.github.io/ba/load/main.js?t="+Date.now();
+  const MAIN_JS_URL = "https://corvinbreyer.github.io/ba/port/main.js?t="+Date.now();
   
   const _VERSION = '1.0.5';
   const RESULTS_SORT_AtoZ = true;
