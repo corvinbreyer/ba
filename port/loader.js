@@ -862,15 +862,15 @@
 
           const ctx = document.getElementById('summary-chart').getContext('2d');
           const data = {
-            labels: [${summary.crash > 0 ? `'Error',` : ''} 'Bestanden', 'Prüfen', 'Problem'],
+            labels: [${summary.crash > 0 ? `'Error',` : ''} 'Problem', 'Prüfen', 'Bestanden'],
             datasets: [{
               label: 'Testfälle',
               data: [${summary.crash > 0 ? `${summary.crash},` : ''} ${summary.fail}, ${summary.check}, ${summary.pass}],
               backgroundColor: [
                 ${summary.crash > 0 ? `cssVar('--crash-600'),` : ''}
-                cssVar('--pass-600'), // pass
-                cssVar('--check-600'), // check
                 cssVar('--fail-600') // fail
+                cssVar('--check-600'), // check
+                cssVar('--pass-600'), // pass
               ],
               borderColor: [
                 ${summary.crash > 0 ? `'#ffffff00',` : ''}
