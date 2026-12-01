@@ -914,7 +914,7 @@
             barData.forEach(item => {
               const segment = document.createElement("div");
               segment.className = "segment";
-              segment.style.width = `${(item.value / total) * 100}%`;
+              segment.style.width = \`\${(item.value / total) * 100}%\`;
               segment.style.backgroundColor = item.color;
               element.appendChild(segment);
             });
