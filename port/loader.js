@@ -865,7 +865,7 @@
             labels: [${summary.crash > 0 ? `'Error',` : ''} 'Bestanden', 'Prüfen', 'Problem'],
             datasets: [{
               label: 'Testfälle',
-              data: [${summary.crash > 0 ? `${summary.crash},` : ''} ${summary.pass}, ${summary.check}, ${summary.fail}],
+              data: [${summary.crash > 0 ? `${summary.crash},` : ''} ${summary.fail}, ${summary.check}, ${summary.pass}],
               backgroundColor: [
                 ${summary.crash > 0 ? `cssVar('--crash-600'),` : ''}
                 cssVar('--pass-600'), // pass
