@@ -15,22 +15,12 @@
     /* 1013 */ "imagesEmptyAlt",
     /* 1244 */ "linksWithoutText",
     /* 1031 */ "checkHeadings",
-    /* 1242 */ "pruefeDokumenttitel",
     /* 1411 */ "checkIds",
     /* 1411 */ "checkDuplicateAttributes",
-    /* 1034 */ "textFromCSS",
     /* 1241 */ "checkLandmarks",
-    /* 1035 */ "pruefeSichtbareTabellen",
-    /* 1037 */ "pruefeTransparenteTabellen",
     /* 1311 */ "pruefeLangAttribut",
-    /* 1141 */ "pruefeLinksImFliesstext",
-    /* 1032 */ "pruefeListenStruktur",
     /* 2135 */ "pruefeAutocompleteAttribute",
-    /* 1253 */ "pruefeLabelInName",
     /* 1332 */ "pruefeFormularBeschriftungen",
-    /* 1038 */ "pruefeBeschriftungenStrengWCAG",
-    /* 1036 */ "checkThScope",
-    /* 2146 */ "checkHorizontalScroll320",
     /* 2143 */ "pruefeTextKontrast"
   ];
 
