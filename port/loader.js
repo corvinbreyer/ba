@@ -353,14 +353,14 @@
           }
 
           .score-box h2 {
-            margin:0 0 10px
+            margin: 0 0 10px
           }
 
           .score-box {
             padding: 15px 15px;
-            margin-bottom:24px;
+            margin-bottom: 24px;
             background: var(--gray-50);
-            border-radius:6px;
+            border-radius: 0 0 6px 6px;
             border: 1px solid var(--gray-200)
           }
 
@@ -714,7 +714,7 @@
             display: flex;
             width: 100%;
             height: 20px;
-            border-radius: 999px;
+            border-radius: 6px 6px 0 0;
             overflow: hidden;
             background: #ccc;
           }
@@ -748,6 +748,7 @@
                 <div class="metaCount"><strong>Geprüfte Tests:</strong> ${results.length}</div>
               </div>
               
+              <div id="chart" class="chart"></div>
               <div class="score-box">
                 <h2>Gesamtwertung: <span style="color:var(--${ratingColor}-950); background:var(--${ratingColor}-300); padding: 0 4px; border-radius: 6px">${ratingOutput}%</span></h2>
                 <div class="summary">
@@ -776,7 +777,6 @@
             </div>
             <div>
               <canvas id="summary-chart" width="500" height="300" style="max-width: 100%;"></canvas>
-              <div id="chart" class="chart"></div>
             </div>
           </div>
 
