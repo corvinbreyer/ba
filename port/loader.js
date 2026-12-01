@@ -737,13 +737,13 @@
       </head>
       <body>
         <div class="content">
-          <small>Dies ist ein Hilfwerkzeug in einer frühen Fassung, garantiert keine Korrektheit der Ergebnisse und ersetzt keine vollständige Prüfung auf Barrierefreiheit.</small>
+          <small>Dies ist ein Hilfwerkzeug, garantiert keine Korrektheit der Ergebnisse und ersetzt keine vollständige Prüfung auf Barrierefreiheit.</small>
           <h1><i class="ti ti-accessible"></i> Barrierefreiheit Analyse Report</h1>
 
           <div class="headFlex">
             <div>
               <div class="meta">
-                <div class="metaUrl"><strong>Seite/URL:</strong> <a href="${__bar_escapeHtml(location.href)}" target="_blank">${__bar_escapeHtml(location.href)}</a></div>
+                <div class="metaUrl"><strong>Seite/URL:</strong> <a href="${__bar_escapeHtml(location.href)}" target="_blank">${__bar_escapeHtml(location.href)} <i class="ti ti-arrow-up-right"></i></a></div>
                 <div class="metaDate"><strong>Erstellt:</strong> ${__bar_escapeHtml(new Date().toLocaleString())}</div>
                 <div class="metaCount"><strong>Geprüfte Tests:</strong> ${results.length}</div>
               </div>
