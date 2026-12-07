@@ -13,13 +13,11 @@
   let selectedTests = [
     /* 1012 */ "imagesMissingAlt",
     /* 1013 */ "imagesEmptyAlt",
-    /* 1244 */ "linksWithoutText",
     /* 1031 */ "checkHeadings",
     /* 1411 */ "checkIds",
     /* 1411 */ "checkDuplicateAttributes",
     /* 1241 */ "checkLandmarks",
     /* 1311 */ "pruefeLangAttribut",
-    /* 2135 */ "pruefeAutocompleteAttribute",
     /* 1332 */ "pruefeFormularBeschriftungen",
     /* 2143 */ "pruefeTextKontrast"
   ];
@@ -405,7 +403,7 @@
           }
 
           .box {
-              background: var(--gray-50);
+              background: var(--gray-0);
               border: 2px solid var(--gray-400);
               margin-bottom: 10px;
               box-shadow: 0 0 5px #0001;
@@ -427,10 +425,6 @@
               color: var(--info-700);
           }
 
-          summary {
-              background: #00000007;
-          }
-
           details {
               border: 1px solid var(--gray-400);
               border-radius: 6px;
@@ -444,16 +438,6 @@
           details[open]>summary {
               border-bottom: 1px solid var(--gray-400);
               border-radius: 3px 3px 0 0;
-          }
-
-          details>.box-content {
-              height: 0;
-              transition: all 0.3s;
-          }
-
-          details[open]>.box-content {
-              height: auto;
-              transition: all 0.3s;
           }
 
           .reqHr {
@@ -564,9 +548,6 @@
               background: var(--gray-50);
               border: 1px solid var(--gray-200);
               border-radius: 4px;
-          }
-
-          code {
               padding: 2px 4px;
           }
 
@@ -611,7 +592,6 @@
           /*https://symbolonly.com/arrow-symbols.html*/
           details>summary .toggleText::before {
               content: '⮞ ';
-              /*⮞ᐅᐳ▶▸*/
               position: absolute;
               font-weight: 900;
               left: 0;
@@ -621,12 +601,6 @@
           }
 
           details[open]>summary .toggleText::before {
-              /*⮟ᐁᐯ▼▾*/
-              /*content: '▶ ';
-              position: absolute;
-              left: 0;
-              top: 0;
-              color: var(--gray-600);*/
               top: 0.05rem;
               transform: rotate(90deg);
               transition: all 0.2s;
@@ -697,7 +671,7 @@
             .box-check,
             .box-fail,
             .box-crash {
-              border-left-width: ^10px;
+              border-left-width: 10px;
             }
           }
 
@@ -716,7 +690,7 @@
             height: 20px;
             border-radius: 6px 6px 0 0;
             overflow: hidden;
-            background: #ccc;
+            background: var(--gray-200);
           }
 
           .segment {
@@ -801,7 +775,7 @@
                       <a class="reqLink" href="${__bar_escapeHtml(r.reqLink[0])}" target="_blank">${__bar_escapeHtml(r.reqLink[1])}</a><br>
                       <span class="reqId">Projektinterne ID: ${__bar_escapeHtml(r.id)}</span>
                     </p>
-                    <button class="popupButton removeInPopup" onclick="openPopup(this, '${__bar_escapeHtml(r.title)}')">Ergebnisse in Popup öffnen</button>
+                    <!--<button class="popupButton removeInPopup" onclick="openPopup(this, '${__bar_escapeHtml(r.title)}')">Ergebnisse in Popup öffnen</button>-->
                   </div>
                 </div>
               </details>
@@ -811,18 +785,20 @@
         </div>
 
         <script>
-          const TEST_CLASS = "wcag-text-spacing-test";
+          /*const TEST_CLASS = "wcag-text-spacing-test";
           const STYLE_ID = "wcag-text-spacing-test-style";
           document.body.style.fontSize = 'unset'; //2144
           document.body.classList.remove(TEST_CLASS); //2148
           const style2148 = document.getElementById(STYLE_ID); //2148
-          if (style2148) style2148.remove(); //2148
+          if (style2148) style2148.remove(); //2148*/
 
-          function cssVar(s) {
+          /*function cssVar(s) {
               return getComputedStyle(document.documentElement).getPropertyValue(s);
-          }
+          }*/
 
-          function openPopup(button, docTitle) {
+          const cssVar = s => getComputedStyle(document.documentElement).getPropertyValue(s);
+
+          /*function openPopup(button, docTitle) {
             const details = button.closest('details.box');
             const clone = details.cloneNode(true);
             clone.querySelectorAll('.removeInPopup').forEach(el => el.remove()); /*remove cloned popup button*/
@@ -847,7 +823,7 @@
             \`);
 
             popup.document.close();
-          }
+          }*/
         </script>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
