@@ -792,11 +792,9 @@
           const style2148 = document.getElementById(STYLE_ID); //2148
           if (style2148) style2148.remove(); //2148*/
 
-          /*function cssVar(s) {
+          function cssVar(s) {
               return getComputedStyle(document.documentElement).getPropertyValue(s);
-          }*/
-
-          const cssVar = s => getComputedStyle(document.documentElement).getPropertyValue(s);
+          }
 
           /*function openPopup(button, docTitle) {
             const details = button.closest('details.box');
