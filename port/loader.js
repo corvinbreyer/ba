@@ -690,7 +690,7 @@
             height: 20px;
             border-radius: 6px 6px 0 0;
             overflow: hidden;
-            background: var(--gray-200);
+            background: #ccc;
           }
 
           .segment {
@@ -775,7 +775,7 @@
                       <a class="reqLink" href="${__bar_escapeHtml(r.reqLink[0])}" target="_blank">${__bar_escapeHtml(r.reqLink[1])}</a><br>
                       <span class="reqId">Projektinterne ID: ${__bar_escapeHtml(r.id)}</span>
                     </p>
-                    <!--<button class="popupButton removeInPopup" onclick="openPopup(this, '${__bar_escapeHtml(r.title)}')">Ergebnisse in Popup öffnen</button>-->
+                    <button class="popupButton removeInPopup" onclick="openPopup(this, '${__bar_escapeHtml(r.title)}')">Ergebnisse in Popup öffnen</button>
                   </div>
                 </div>
               </details>
@@ -785,18 +785,18 @@
         </div>
 
         <script>
-          /*const TEST_CLASS = "wcag-text-spacing-test";
+          const TEST_CLASS = "wcag-text-spacing-test";
           const STYLE_ID = "wcag-text-spacing-test-style";
           document.body.style.fontSize = 'unset'; //2144
           document.body.classList.remove(TEST_CLASS); //2148
           const style2148 = document.getElementById(STYLE_ID); //2148
-          if (style2148) style2148.remove(); //2148*/
+          if (style2148) style2148.remove(); //2148
 
           function cssVar(s) {
               return getComputedStyle(document.documentElement).getPropertyValue(s);
           }
 
-          /*function openPopup(button, docTitle) {
+          function openPopup(button, docTitle) {
             const details = button.closest('details.box');
             const clone = details.cloneNode(true);
             clone.querySelectorAll('.removeInPopup').forEach(el => el.remove()); /*remove cloned popup button*/
@@ -821,7 +821,7 @@
             \`);
 
             popup.document.close();
-          }*/
+          }
         </script>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
