@@ -968,26 +968,26 @@
 
   // ── Validation rule definitions ──────────
 
-  const obsolete = new Set(words(`
+  const obsolete = new Set(words(\`
     acronym applet basefont big blink center
     dir font frame frameset isindex keygen
     marquee nobr noframes plaintext strike
     tt xmp
-  `));
+  \`));
 
-  const voidElements = new Set(words(`
+  const voidElements = new Set(words(\`
     area base br col embed hr img input
     link meta param source track wbr
-  `));
+  \`));
 
-  const booleanAttributes = words(`
+  const booleanAttributes = words(\`
     allowfullscreen async autofocus autoplay
     checked controls default defer disabled
     formnovalidate inert ismap itemscope loop
     multiple muted nomodule novalidate open
     playsinline readonly required reversed
     selected
-  `);
+  \`);
 
   const requiredParents = {
     li: "ul, ol, menu",
@@ -1012,10 +1012,10 @@
     ul: "li, script, template",
     ol: "li, script, template",
     menu: "li, script, template",
-    table: `
+    table: \`
       caption, colgroup, thead, tbody,
       tfoot, tr, script, template
-    `,
+    \`,
     thead: "tr, script, template",
     tbody: "tr, script, template",
     tfoot: "tr, script, template",
@@ -1044,12 +1044,12 @@
     language: "script"
   };
 
-  const inputTypes = new Set(words(`
+  const inputTypes = new Set(words(\`
     hidden text search tel url email password
     date month week time datetime-local
     number range color checkbox radio file
     submit image reset button
-  `));
+  \`));
 
   // ── Build ID index ───────────────────────
 
@@ -1060,12 +1060,12 @@
 
     if (!id || /[\t\n\f\r ]/.test(id)) {
       error("invalid-id",
-        `Invalid ID value: "${id}".`, el);
+        \`Invalid ID value: "\${id}".\`, el);
     }
 
     if (ids.has(id)) {
       error("duplicate-id",
-        `Duplicate ID "${id}".`, el);
+        \`Duplicate ID "\${id}".\`, el);
     } else {
       ids.set(id, el);
     }
@@ -1078,12 +1078,12 @@
 
     if (obsolete.has(tag)) {
       error("obsolete-element",
-        `The <${tag}> element is obsolete.`, el);
+        \`The <\${tag}> element is obsolete.\`, el);
     }
 
     if (voidElements.has(tag) && el.childNodes.length) {
       error("void-content",
-        `<${tag}> must not contain children.`, el);
+        \`<\${tag}> must not contain children.\`, el);
     }
 
     // Parent restrictions
@@ -1093,7 +1093,7 @@
     if (typeof parentRule === "string" &&
         !el.parentElement?.matches(parentRule)) {
       error("invalid-parent",
-        `<${tag}> requires a parent matching ${parentRule}.`,
+        \`<\${tag}> requires a parent matching \${parentRule}.\`,
         el);
     }
 
@@ -1105,7 +1105,7 @@
       for (const child of el.children) {
         if (!child.matches(childRule)) {
           error("invalid-child",
-            `<${child.localName}> is not allowed inside <${tag}>.`,
+            \`<\${child.localName}> is not allowed inside <\${tag}>.\`,
             child);
         }
       }
@@ -1114,7 +1114,7 @@
         if (node.nodeType === 3 &&
             /[^\t\n\f\r ]/.test(node.data)) {
           error("unexpected-text",
-            `Text is not allowed directly inside <${tag}>.`,
+            \`Text is not allowed directly inside <\${tag}>.\`,
             el);
         }
       }
@@ -1125,7 +1125,7 @@
     if (tag === "p") {
       for (const child of el.querySelectorAll(blockContent)) {
         error("paragraph-content",
-          `<${child.localName}> is not phrasing content.`,
+          \`<\${child.localName}> is not phrasing content.\`,
           child);
       }
     }
@@ -1136,7 +1136,7 @@
 
       for (const child of el.querySelectorAll(selector)) {
         error("nested-interactive",
-          `<${child.localName}> is not allowed inside <${tag}>.`,
+          \`<\${child.localName}> is not allowed inside <\${tag}>.\`,
           child);
       }
     }
@@ -1155,7 +1155,7 @@
          Object.entries(obsoleteAttributes)) {
       if (el.hasAttribute(attr) && el.matches(selector)) {
         error("obsolete-attribute",
-          `Attribute "${attr}" is obsolete on <${tag}>.`,
+          \`Attribute "\${attr}" is obsolete on <\${tag}>.\`,
           el);
       }
     }
@@ -1169,7 +1169,7 @@
 
       if (value !== "" && value.toLowerCase() !== attr) {
         error("boolean-attribute",
-          `Invalid value "${value}" for boolean attribute "${attr}".`,
+          \`Invalid value "\${value}" for boolean attribute "\${attr}".\`,
           el);
       }
     }
@@ -1196,7 +1196,7 @@
 
       if (!inputTypes.has(type)) {
         error("invalid-input-type",
-          `Unknown input type "${type}".`, el);
+          \`Unknown input type "\${type}".\`, el);
       }
     }
 
@@ -1205,12 +1205,12 @@
 
       if (!["submit", "reset", "button"].includes(type)) {
         error("invalid-button-type",
-          `Invalid button type "${type}".`, el);
+          \`Invalid button type "\${type}".\`, el);
       }
     }
 
     if (el.hasAttribute("tabindex") &&
-        !/^[\t\n\f\r ]*-?\d+$/.test(
+        !/^[\t\n\f\r ]*-?\d+\$/.test(
           el.getAttribute("tabindex")
         )) {
       error("invalid-tabindex",
@@ -1246,7 +1246,7 @@
       for (const id of words(el.getAttribute(attr))) {
         if (id && !ids.has(id)) {
           error("broken-id-reference",
-            `"${attr}" references nonexistent ID "${id}".`,
+            \`"\${attr}" references nonexistent ID "\${id}".\`,
             el);
         }
       }
@@ -1266,11 +1266,11 @@
 
     // Basic accessibility heuristics
 
-    if (el.matches(`
+    if (el.matches(\`
       input:not([type=hidden i]):not([type=submit i])
       :not([type=reset i]):not([type=button i])
       :not([type=image i]), select, textarea
-    `.replace(/\s+:not/g, ":not"))) {
+    \`.replace(/\s+:not/g, ":not"))) {
       if (!el.labels?.length &&
           !el.getAttribute("aria-label")?.trim() &&
           !el.getAttribute("aria-labelledby")?.trim() &&
@@ -1290,7 +1290,7 @@
 
     if (previousLevel && level > previousLevel + 1) {
       warn("heading-order",
-        `Heading jumps from h${previousLevel} to h${level}.`,
+        \`Heading jumps from h\${previousLevel} to h\${level}.\`,
         el);
     }
 
@@ -1305,8 +1305,8 @@
   console.group("NuLite — Live DOM validation");
 
   console.log(
-    `${elements.length} elements checked. ` +
-    `${errors.length} errors, ${warnings.length} warnings.`
+    \`\${elements.length} elements checked. \` +
+    \`\${errors.length} errors, \${warnings.length} warnings.\`
   );
 
   console.table(issues.map((issue, index) => ({
@@ -1384,10 +1384,10 @@
   });
 
   create("p",
-    `${elements.length} elements checked`, panel);
+    \`\${elements.length} elements checked\`, panel);
 
   create("p",
-    `${errors.length} errors · ${warnings.length} warnings`,
+    \`\${errors.length} errors · \${warnings.length} warnings\`,
     panel, { fontWeight: "bold" });
 
   if (!issues.length) {
@@ -1404,9 +1404,9 @@
       background: "#27272a",
       color: "#fafafa",
       border: "0",
-      borderLeft: `3px solid ${
+      borderLeft: \`3px solid \${
         issue.severity === "error" ? "#f87171" : "#fbbf24"
-      }`,
+      }\`,
       borderRadius: "5px",
       padding: "10px",
       margin: "8px 0",
